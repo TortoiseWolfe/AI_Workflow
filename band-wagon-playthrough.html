@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A short screen recording of the Band Wagon game: the robot band plays Count Me In while the sound, light and camera boards are shown.">
+<link rel="canonical" href="https://tortoisewolfe.github.io/AI_Workflow/band-wagon-playthrough.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TurtleWolfe · AI Workflow">
+<meta property="og:title" content="The Band Wagon game, played for real">
+<meta property="og:description" content="A short screen recording of the Band Wagon game: the robot band plays Count Me In while the sound, light and camera boards are shown.">
+<meta property="og:url" content="https://tortoisewolfe.github.io/AI_Workflow/band-wagon-playthrough.html">
+<meta property="og:image" content="https://tortoisewolfe.github.io/AI_Workflow/og/band-wagon-playthrough-og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Band Wagon game: a stage with eight robot musicians in front of a giant clock and gears, above the sound board with the song Count Me In playing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Band Wagon game, played for real">
+<meta name="twitter:description" content="A short screen recording of the Band Wagon game: the robot band plays Count Me In while the sound, light and camera boards are shown.">
+<meta name="twitter:image" content="https://tortoisewolfe.github.io/AI_Workflow/og/band-wagon-playthrough-og.png">
+<title>The Band Wagon game, played for real</title>
+<style>
+:root{
+  --paper:#f3f4f1; --ink:#1d2327; --muted:#4f595f; --rule:#cfd4d2; --fact-bg:#e8ebe8;
+  --accent:#a83a26; --ok:#2f6b4f;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:Literata,Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#15191b; --ink:#e3e6e4; --muted:#a3adb2; --rule:#2c3337; --fact-bg:#1c2225;
+  --accent:#e0735c; --ok:#6fb892; color-scheme:dark}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;padding-inline:16px;padding-block:40px 64px}
+.wrap{max-width:46rem;margin:0 auto;display:grid;gap:28px}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+header{display:grid;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{margin:0;max-width:62ch}
+.how{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0}
+video{width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--rule);display:block}
+figcaption{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:8px}
+figure{margin:0}
+.tickets{display:grid;gap:0;border-top:1px solid var(--rule)}
+details.t{border-bottom:1px solid var(--rule)}
+details.t>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2rem 1fr auto;gap:12px;align-items:baseline;padding:16px 4px}
+details.t>summary::-webkit-details-marker{display:none}
+.tno{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tname{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.15}
+.chev{font-family:var(--mono);color:var(--accent);transition:transform .15s}
+details[open]>summary .chev{transform:rotate(90deg)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.body{padding:0 4px 22px 3.2rem;display:grid;gap:14px;min-width:0}
+.body p{margin:0;max-width:64ch}
+.fact{margin:0;padding:10px 12px;margin-left:18px;border-left:2px solid var(--rule);background:var(--fact-bg);font-family:var(--mono);font-size:12.5px;line-height:1.55;color:var(--muted);white-space:pre-wrap;overflow-x:auto;min-width:0}
+footer{font-family:var(--mono);font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+@media (max-width:520px){details.t>summary{grid-template-columns:2.2rem 1fr auto}.body{padding-left:4px}}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">TurtleWolfe · AI Workflow · the band game · 2026-12-11</div>
+  <h1>The Band Wagon game, <em>played for real</em></h1>
+  <p class="lede">A 90-second screen recording of the game: the robot band is playing Count Me In, and the sound, light and camera boards are shown.</p>
+  <p class="how">Plain line on top; the facts underneath. Each section opens one at a time.</p>
+</header>
+
+<figure>
+<video controls preload="metadata" playsinline poster="media/band-wagon-playthrough-poster.jpg" aria-describedby="vdesc">
+  <source src="media/band-wagon-playthrough-90s.mp4" type="video/mp4">
+  Your browser cannot play this video. <a href="media/band-wagon-playthrough-90s.mp4">Download the clip (MP4)</a>.
+</video>
+<figcaption id="vdesc">Screen recording, no sound. The robot band plays Count Me In on the stage while the board shows the SOUND, LIGHTS and CAMERAS tabs.</figcaption>
+</figure>
+
+<div class="tickets">
+
+<details class="t" name="sec" open><summary><span class="tno">01</span><span class="tname">What you are watching</span><span class="chev">›</span></summary>
+<div class="body">
+<p>Like a rehearsal filmed from the back of the room: nothing staged, one take, the game doing what it does for anyone who opens it.</p>
+<pre class="fact">A real run of the game's own page in a browser, driven by a script that
+only presses PLAY and clicks the tabs. No sound is recorded.
+Game: https://scripthammer.base44.app (free, no sign-in).</pre>
+</div></details>
+
+<details class="t" name="sec"><summary><span class="tno">02</span><span class="tname">What happens in it</span><span class="chev">›</span></summary>
+<div class="body">
+<p>The clip opens with the band already playing, then tours the three boards that open once the band plays. (A new player first sees one big PLAY card; the recording starts just after it is pressed.)</p>
+<pre class="fact">SOUND   the song picker, the mixer and the four band-member channels
+LIGHTS  the light board: faders for front, up, back, top and colours
+CAMERAS the four stage cameras and the live shot</pre>
+</div></details>
+
+<details class="t" name="sec"><summary><span class="tno">03</span><span class="tname">How it was made</span><span class="chev">›</span></summary>
+<div class="body">
+<p>Filmed on a laptop with no graphics card, so it looks slower than it does on your phone or computer.</p>
+<pre class="fact">Built from the game's main branch in Docker on 11 Dec 2026, recorded with Playwright
+(Chromium, software 3D, 1280x720), cut with ffmpeg. The game's code is in a private
+repository; the live game is public.</pre>
+</div></details>
+
+</div>
+
+<footer>Band Wagon · ScriptHammer stage play · <a href="https://scripthammer.base44.app">play it</a> · <a href="https://tortoisewolfe.github.io/AI_Workflow/">AI Workflow home</a></footer>
+</div>
+</body>
+</html>
