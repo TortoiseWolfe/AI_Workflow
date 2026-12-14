@@ -112,9 +112,8 @@ Points we use: (1) proofs check, they do not choose what to prove; (2) "never ch
 <pre class="fact">Claude_Commandz/global/.claude/scripts/merge_gate.py (440 lines)
 tests/test_merge_gate.py (687 lines, 85 tests); tests/mutate_*.py</pre></details>
 <details class="n"><summary><span class="part">money</span> The payment code</summary>
-<p>The Harmonic Egg money formatter and subscription check are pure functions with no imports, so a plain test can reach them. A shared table of cases is read by both the app and the server so their two copies cannot drift. ScriptHammer pins its payment ceiling in the database and in code, and a test fails if they disagree.</p>
-<pre class="fact">harmonic-egg/expo-app/src/lib/{money,entitlement}.ts, shared/entitlement-cases.json
-harmonic-egg/express-server/src/utils/webhook-ordering.ts (+107-line test)
+<p>A client subscription app's money formatter and subscription check are pure functions with no imports, so a plain test can reach them. A shared table of cases is read by both the app and the server so their two copies cannot drift. ScriptHammer pins its payment ceiling in the database and in code, and a test fails if they disagree.</p>
+<pre class="fact">A client subscription app: money and entitlement helpers, a shared case table, and a webhook-ordering helper with a 107-line test (client repo, not linked).
 ScriptHammer/src/config/__tests__/payment-ceiling.test.ts; src/lib/payments/retry-chain.ts + parity test</pre></details>
 <details class="n"><summary><span class="part">prop</span> Property tests</summary>
 <p>Exactly one place uses them today: the dice engine in chat-table, with fast-check. The money and merge-gate code use example tests only.</p>
@@ -130,17 +129,17 @@ ScriptHammer/src/config/__tests__/payment-ceiling.test.ts; src/lib/payments/retr
 <p>Three places where Lean was suggested. For each: what it would cost, and what it would catch that the tests above do not.</p>
 <div class="stack">
 <details class="n"><summary><span class="part">1</span> Stadium egress math <span class="pill skip">skip</span></summary>
-<p>The risk in that arithmetic is the inputs, not the multiplication. Width is people times a constant, then a comparison, and a short script with asserts already does that perfectly. The numbers that moved were the crowd (8,964, then 9,093, then 9,294) and the code constants, and a proof checker cannot tell you the crowd was wrong. Cheaper win: run the compute script as a test every time the plan changes.</p>
-<pre class="fact">Hog Ball restart plan, section 2: 5.08 mm/occupant level, 7.62 mm/occupant stair; design load 9,294 needs 47.2 m level and 70.8 m stair; provided 65.25 m level.
-The compute script lives in the private hogball-unity repo and was not read here.</pre></details>
+<p>The risk in that arithmetic is the inputs, not the multiplication. Width is people times a constant, then a comparison, and a short script with asserts already does that perfectly. The numbers that moved were the crowd estimate (it was revised three times) and the code constants, and a proof checker cannot tell you the crowd was wrong. Cheaper win: run the compute script as a test every time the plan changes.</p>
+<pre class="fact">One private project's egress plan: width is occupants times a per-person constant for level and stair exits, compared with the width provided.
+The compute script lives in a private repo and was not read here.</pre></details>
 <details class="n"><summary><span class="part">2</span> The merge gate, under agent-written code <span class="pill trial">trial</span></summary>
 <p>The gate is a short list of rules ("merge only if every check passed, none pending, none skipped"), which is the shape of thing a machine can test thousands of ways. Lean is the wrong tool because the gate is Python and a Lean copy would drift from it. A property test says the same thing without a copy.</p>
 <pre class="fact">Trial: a Hypothesis test over the verdict function: for any generated set of check results, a merge command prints only when all passed, none pending, none skipped.
 Cost (estimate): 3 to 4 hours, one owner (the hub), runs in Docker beside the 85 existing tests. Catches: combinations nobody listed, the way issues 310 and 314 were found only after a pull request went stale.</pre></details>
 <details class="n"><summary><span class="part">3</span> The money paths <span class="pill trial">trial</span></summary>
-<p>This is where the video's own example lives: a message arrives late, another retries, and an old event undoes a new one. Harmonic Egg's code already guards against that exact class: its own comments name a retried "updated" event landing after "deleted" and restoring paid access. Example tests cover the orderings someone thought of. A generated test covers the ones nobody did.</p>
+<p>This is where the video's own example lives: a message arrives late, another retries, and an old event undoes a new one. The client app's code already guards against that exact class: its own comments name a retried "updated" event landing after "deleted" and restoring paid access. Example tests cover the orderings someone thought of. A generated test covers the ones nobody did.</p>
 <pre class="fact">Trial: fast-check over webhook-ordering plus entitlement: for any order and any duplication of events, a deleted subscription never regains access.
-Cost (estimate): 2 to 4 hours, owned by whoever owns Harmonic Egg's server. Optional second step: a one-page TLA+ model of delivery order (1 to 2 days to learn). Limit: SQL enforces the real guard, so a model can drift from it.</pre></details>
+Cost (estimate): 2 to 4 hours, owned by whoever owns that app's server. Optional second step: a one-page TLA+ model of delivery order (1 to 2 days to learn). Limit: SQL enforces the real guard, so a model can drift from it.</pre></details>
 </div>
 </div></details>
 
