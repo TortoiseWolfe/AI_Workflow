@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Should the fleet use Lean, the proof checker, on its code? The verdict per surface: stadium egress math, the merge gate, and the money paths. Not Lean itself yet; machine-checked rules, starting with payment-webhook ordering.">
+<link rel="canonical" href="https://tortoisewolfe.github.io/AI_Workflow/lean-verdict.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TurtleWolfe · AI Workflow">
+<meta property="og:title" content="Should we use Lean? The verdict, surface by surface">
+<meta property="og:description" content="Lean checks proofs, not business rules. What our merge gate, our payment code and a stadium's egress math already have, and the one bounded piece worth trying.">
+<meta property="og:url" content="https://tortoisewolfe.github.io/AI_Workflow/lean-verdict.html">
+<meta property="og:image" content="https://tortoisewolfe.github.io/AI_Workflow/05-advanced-orchestration/ai-kitchen-map-og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of the workflow: an Opus head chef hands a goal to the director line (Opus plan, Haiku/Sonnet cooks, tests in Docker, blind Opus taste, merge to GitHub).">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Should we use Lean? The verdict, surface by surface">
+<meta name="twitter:description" content="Lean checks proofs, not business rules. What our merge gate, our payment code and a stadium's egress math already have, and the one bounded piece worth trying.">
+<meta name="twitter:image" content="https://tortoisewolfe.github.io/AI_Workflow/05-advanced-orchestration/ai-kitchen-map-og.png">
+<title>Should we use Lean? The verdict</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Same shop-ticket layout as series.html: folded sections, one open at a time. */
+:root{
+  --paper:#f3f4f1; --ink:#1d2327; --muted:#5d676d; --rule:#cfd4d2; --fact-bg:#e8ebe8;
+  --accent:#b8412c; --ok:#2f6b4f; --warn:#9a6a12;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Literata",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#15191b; --ink:#e3e6e4; --muted:#97a1a6; --rule:#2c3337; --fact-bg:#1c2225;
+  --accent:#e0735c; --ok:#6fb892; --warn:#d6a54a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#15191b; --ink:#e3e6e4; --muted:#97a1a6; --rule:#2c3337; --fact-bg:#1c2225;
+  --accent:#e0735c; --ok:#6fb892; --warn:#d6a54a; color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;padding-inline:16px;padding-block:40px 64px}
+.wrap{max-width:44rem;margin:0 auto;display:grid;gap:28px}
+.wrap a{color:var(--accent);text-underline-offset:3px}
+header{display:grid;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{margin:0;max-width:62ch}
+.how{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0}
+.tickets{display:grid;gap:0;border-top:1px solid var(--rule)}
+details.t{border-bottom:1px solid var(--rule)}
+details.t>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2rem 1fr auto;gap:12px;align-items:baseline;padding:16px 4px}
+details.t>summary::-webkit-details-marker{display:none}
+.tno{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tname{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.15;text-wrap:balance}
+.chev{font-family:var(--mono);color:var(--accent);transition:transform .15s}
+details[open]>summary .chev{transform:rotate(90deg)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.body{padding:0 4px 22px 3.2rem;display:grid;gap:14px;min-width:0}
+.body p{margin:0;max-width:64ch}
+.fact{margin:0;padding:10px 12px;margin-left:18px;border-left:2px solid var(--rule);background:var(--fact-bg);font-family:var(--mono);font-size:12.5px;line-height:1.55;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.fact a{color:inherit}
+details.n{border:1px solid var(--rule);border-radius:3px}
+details.n>summary{cursor:pointer;padding:10px 12px;display:flex;gap:10px;align-items:baseline}
+details.n>summary::marker{color:var(--accent)}
+details.n>p{margin:0 12px 10px 18px;max-width:60ch}
+details.n>.fact{margin:0 12px 12px 18px}
+.part{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border:1px solid currentColor;border-radius:2px;white-space:nowrap;color:var(--warn)}
+.pill.skip{color:var(--muted)}
+.pill.trial{color:var(--ok)}
+.stack{display:grid;gap:8px}
+footer{font-family:var(--mono);font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+@media (max-width:520px){details.t>summary{grid-template-columns:2.2rem 1fr auto}.body{padding-left:4px}}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">TurtleWolfe · AI Workflow · a verdict · 2026-12-14</div>
+  <h1>Should we use <em>Lean</em>?</h1>
+  <p class="lede">Lean is a spell-checker for logic. It can tell you a proof has no holes, but it cannot tell you the proof is about the right thing. The short answer for this fleet: not Lean itself yet, but yes to writing our rules down as checks a machine can run, starting where money and retries meet.</p>
+  <p class="how">Each section opens one at a time. Plain line on top; the exact facts underneath.</p>
+</header>
+
+<div class="tickets">
+
+<details class="t" id="answer"><summary><span class="tno">L-01</span><span class="tname">The one-line answer</span><span class="chev">›</span></summary>
+<div class="body">
+<p>Lean is a very good lock, and a lock only helps once you know which door matters. We already hold the keys to most of our doors: tests that pin a rule to the incident that earned it. What is missing is the odd door nobody thought of, the one where two things happen out of order.</p>
+<pre class="fact">Asked: "we're not using Lean anywhere and we should be?"
+Checked: true, there is no Lean in any repo we hold (no lakefile, no .lean file, no lean-toolchain, no Mathlib).
+Verdict: adopt 0, trial 2, skip 1. The two trials are property tests, not Lean.</pre>
+</div></details>
+
+<details class="t" id="video"><summary><span class="tno">L-02</span><span class="tname">What the video actually says</span><span class="chev">›</span></summary>
+<div class="body">
+<p>The video is excited about Lean and then spends most of its time on the catch: the hard part is deciding what the rules are, not checking them. A checker that passes proves your code obeys the rule you wrote, even when the rule was wrong.</p>
+<pre class="fact">Source: YouTube video AXOGHQcxBY0 (Nate B Jones), auto-captions read through the TranScripts transcript server.
+Companion post (natesnewsletter.substack.com/p/ai-formal-verification, 13 Dec 2026) is paywalled; only its free preview was read.
+Points we use: (1) proofs check, they do not choose what to prove; (2) "never charge twice" is satisfied by a system that never charges anyone;
+(3) start with expensive rules where a mistake is critical and correct behavior can be stated precisely; (4) a model of the rules rots unless someone keeps it current.</pre>
+</div></details>
+
+<details class="t" id="have"><summary><span class="tno">L-03</span><span class="tname">What we already have</span><span class="chev">›</span></summary>
+<div class="body">
+<p>We are not starting from nothing. Most of the fleet's habits are formal methods in work clothes: pin the rule, keep the pure part separate, fail closed.</p>
+<div class="stack">
+<details class="n"><summary><span class="part">gate</span> The merge gate</summary>
+<p>One script counts a pull request's checks and refuses to print a merge command unless everything passed, nothing is pending and nothing was skipped. It has a test file with 85 tests, and three scripts that mutate code on purpose to prove the tests notice.</p>
+<pre class="fact">Claude_Commandz/global/.claude/scripts/merge_gate.py (440 lines)
+tests/test_merge_gate.py (687 lines, 85 tests); tests/mutate_*.py</pre></details>
+<details class="n"><summary><span class="part">money</span> The payment code</summary>
+<p>A client subscription app's money formatter and subscription check are pure functions with no imports, so a plain test can reach them. A shared table of cases is read by both the app and the server so their two copies cannot drift. ScriptHammer pins its payment ceiling in the database and in code, and a test fails if they disagree.</p>
+<pre class="fact">A client subscription app: money and entitlement helpers, a shared case table, and a webhook-ordering helper with a 107-line test (client repo, not linked).
+ScriptHammer/src/config/__tests__/payment-ceiling.test.ts; src/lib/payments/retry-chain.ts + parity test</pre></details>
+<details class="n"><summary><span class="part">prop</span> Property tests</summary>
+<p>Exactly one place uses them today: the dice engine in chat-table, with fast-check. The money and merge-gate code use example tests only.</p>
+<pre class="fact">chat-table/tests/engine/{dice,roll}.test.ts use fc.assert(fc.property(...))</pre></details>
+<details class="n"><summary><span class="part">tla</span> The only formal model near us</summary>
+<p>OpenClaw's own docs describe TLA+ models of its security rules, kept in a separate upstream repo. Our copy holds only the doc page, so we do not run them.</p>
+<pre class="fact">openclaw/docs/security/formal-verification.md; models: github.com/vignesh07/openclaw-formal-models</pre></details>
+</div>
+</div></details>
+
+<details class="t" id="verdicts"><summary><span class="tno">L-04</span><span class="tname">The verdict per surface</span><span class="chev">›</span></summary>
+<div class="body">
+<p>Three places where Lean was suggested. For each: what it would cost, and what it would catch that the tests above do not.</p>
+<div class="stack">
+<details class="n"><summary><span class="part">1</span> Stadium egress math <span class="pill skip">skip</span></summary>
+<p>The risk in that arithmetic is the inputs, not the multiplication. Width is people times a constant, then a comparison, and a short script with asserts already does that perfectly. The numbers that moved were the crowd estimate (it was revised three times) and the code constants, and a proof checker cannot tell you the crowd was wrong. Cheaper win: run the compute script as a test every time the plan changes.</p>
+<pre class="fact">One private project's egress plan: width is occupants times a per-person constant for level and stair exits, compared with the width provided.
+The compute script lives in a private repo and was not read here.</pre></details>
+<details class="n"><summary><span class="part">2</span> The merge gate, under agent-written code <span class="pill trial">trial</span></summary>
+<p>The gate is a short list of rules ("merge only if every check passed, none pending, none skipped"), which is the shape of thing a machine can test thousands of ways. Lean is the wrong tool because the gate is Python and a Lean copy would drift from it. A property test says the same thing without a copy.</p>
+<pre class="fact">Trial: a Hypothesis test over the verdict function: for any generated set of check results, a merge command prints only when all passed, none pending, none skipped.
+Cost (estimate): 3 to 4 hours, one owner (the hub), runs in Docker beside the 85 existing tests. Catches: combinations nobody listed, the way issues 310 and 314 were found only after a pull request went stale.</pre></details>
+<details class="n"><summary><span class="part">3</span> The money paths <span class="pill trial">trial</span></summary>
+<p>This is where the video's own example lives: a message arrives late, another retries, and an old event undoes a new one. The client app's code already guards against that exact class: its own comments name a retried "updated" event landing after "deleted" and restoring paid access. Example tests cover the orderings someone thought of. A generated test covers the ones nobody did.</p>
+<pre class="fact">Trial: fast-check over webhook-ordering plus entitlement: for any order and any duplication of events, a deleted subscription never regains access.
+Cost (estimate): 2 to 4 hours, owned by whoever owns that app's server. Optional second step: a one-page TLA+ model of delivery order (1 to 2 days to learn). Limit: SQL enforces the real guard, so a model can drift from it.</pre></details>
+</div>
+</div></details>
+
+<details class="t" id="why-not"><summary><span class="tno">L-05</span><span class="tname">Why not adopt Lean outright</span><span class="chev">›</span></summary>
+<div class="body">
+<p>A proof assistant is a second language, and a spec is a second codebase that needs someone to keep it current. We are one person and a handful of interns. A spec nobody maintains is the video's "wasted artifact", with a green checkmark that now lies.</p>
+<pre class="fact">Lean proves things about Lean programs. Our code is TypeScript, Python and SQL, so a Lean spec is a separate model that can drift from the code (OpenClaw's own page lists drift as its first caveat).
+Revisit if: property tests keep finding bugs, a rule becomes expensive to get wrong, or a proof tool arrives that reads TypeScript or Python directly.</pre>
+</div></details>
+
+</div>
+
+<footer>Verdict from the lean-verdict research lane, 2026-12-14. Part of <a href="series.html">the AI Workflow series</a>. Estimates are mine, not measured.</footer>
+</div>
+
+<script>
+// One ticket open at a time; a link like lean-verdict.html#verdicts opens that ticket.
+var tickets = document.querySelectorAll('details.t');
+tickets.forEach(function(d){
+  d.addEventListener('toggle', function(){
+    if(!d.open) return;
+    tickets.forEach(function(o){ if(o!==d) o.open=false; });
+  });
+});
+function openFromHash(){
+  var el = location.hash && document.getElementById(location.hash.slice(1));
+  if(el && el.matches('details.t')){ el.open = true; el.scrollIntoView(); }
+}
+openFromHash();
+window.addEventListener('hashchange', openFromHash);
+</script>
+
+</body>
+</html>
